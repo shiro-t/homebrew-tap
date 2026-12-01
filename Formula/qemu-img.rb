@@ -12,9 +12,8 @@ class QemuImg < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/shiro-t/tap"
-    rebuild 1
-    manifest_sha256 "e86be3016f9bc451398ee290d7ad4f257659f74817b806d3362af8536d51dc77"
-    sha256 arm64_tahoe: "4ad56df6a7ec7f6344aae2800a3cc1b7ad61f0d896a7cf36df27b617d5585a92"
+    manifest_sha256 "2fddf6e311eda6edb8131f96c3da5ba2530104764af45e98eb8e0c4245da5a42"
+    sha256 arm64_tahoe: "1291a797fcc5882936647921f82a6f65a12f61d806122e68de8e9c555bcab4a3"
   end
 
   depends_on "bison" => :build
