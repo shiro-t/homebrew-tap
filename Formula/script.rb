@@ -32,7 +32,7 @@ end
 
 __END__
 *** _orig/script.c	Tue Nov 24 19:08:50 2026
---- ./script.c	Tue Nov 24 18:57:16 2026
+--- ./script.c	Tue Dec  1 10:50:42 2026
 ***************
 *** 38,50 ****
 --- 38,56 ----
@@ -155,8 +155,25 @@ __END__
   	}
   	close(slave);
 ***************
+*** 398,406 ****
+--- 412,425 ----
+  static void
+  usage(void)
+  {
++ #ifndef __APPLE__
+  	(void)fprintf(stderr,
+  	    "usage: script [-aeFfkpqrw] [-t time] [file [command ...]]\n");
++ #else
+  	(void)fprintf(stderr,
++ 	    "usage: script [-aeFkpqrw] [-t time] [file [command ...]]\n");
++ #endif
++ 	(void)fprintf(stderr,
+  	    "       script -p [-deq] [-T fmt] [file]\n");
+  	exit(1);
+  }
+***************
 *** 464,473 ****
---- 478,489 ----
+--- 483,494 ----
   			    ctime(&tvec));
   		}
   		(void)printf("\nScript done, output file is %s\n", fname);
