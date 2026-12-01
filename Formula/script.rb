@@ -8,9 +8,9 @@ class Script < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/shiro-t/tap"
-    rebuild 1
-    manifest_sha256 "62fa289a4d7034af750c286315318c0077356a9c93a95204af8ec75572136659"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe: "97dc26c3cf84fa5dc67a0adda712d9cb217cbb6a7e0ad82a8260516cafe4a2f0"
+    rebuild 2
+    manifest_sha256 "e04c50ca2a3e3a4043986612f80794ab7354ce020f9f32232fdd46c7d4a3190e"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe: "f839b6edc77414e05aa22a79a6905e01b74f15b5fbf22d1d29af9340ae889ebf"
   end
 
   depends_on :macos
