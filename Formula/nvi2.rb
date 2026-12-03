@@ -4,6 +4,7 @@ class Nvi2 < Formula
   url "https://github.com/lichray/nvi2/archive/refs/tags/v2.2.2.tar.gz"
   sha256 "a1ad5d7c880913992a116cba56e28ee8e7d1f59a7f10e5a9b2ce6d105decb59c"
   license "BSD-3-Clause"
+  revision 1
 
   bottle do
     root_url "https://ghcr.io/v2/shiro-t/tap"
@@ -32,50 +33,7 @@ class Nvi2 < Formula
   end
 end
 __END__
-*** orig/vi/vs_refresh.c	Thu Dec  3 15:33:25 2026
---- dest/vi/vs_refresh.c	Thu Dec  3 16:01:26 2026
-***************
-*** 20,25 ****
---- 20,26 ----
-  #include <stdio.h>
-  #include <stdlib.h>
-  #include <string.h>
-+ #include <wchar.h>
-  
-  #include "../common/common.h"
-  #include "vi.h"
-***************
-*** 725,731 ****
-  		vs_modeline(sp);
-  
-  	if (LF_ISSET(UPDATE_CURSOR)) {
-! 		(void)gp->scr_move(sp, y, SCNO);
-  
-  		/*
-  		 * XXX
---- 726,747 ----
-  		vs_modeline(sp);
-  
-  	if (LF_ISSET(UPDATE_CURSOR)) {
-! 
-! 		size_t cur_scno = SCNO;
-! 		CHAR_T *cp;
-! 		size_t clen;
-! 		size_t min_col = O_ISSET(sp, O_NUMBER) ? O_NUMBER_LENGTH : 0;
-! 
-! 		// if (!F_ISSET(sp, SC_TINPUT) && !O_ISSET(sp, O_LIST) &&
-! 		if (!O_ISSET(sp, O_LIST) &&
-! 		    db_get(sp, LNO, 0, &cp, &clen) == 0 && CNO < clen &&
-! 		    wcwidth(cp[CNO]) == 2 && cur_scno > min_col)
-! 			cur_scno -= 1;
-! 
-! 
-! 
-! 		// (void)gp->scr_move(sp, y, SCNO);
-! 		(void)gp->scr_move(sp, y, cur_scno);
-  
-  		/*
-  		 * XXX
+diff -rcN orig/vi/vs_line.c dest/vi/vs_line.c
 *** orig/vi/vs_line.c	Thu Dec  3 15:22:50 2026
 --- dest/vi/vs_line.c	Thu Dec  3 15:30:26 2026
 ***************
@@ -198,3 +156,50 @@ __END__
   			}
   			smp->c_eboff = offset_in_line;
   
+diff -rcN orig/vi/vs_refresh.c dest/vi/vs_refresh.c
+*** orig/vi/vs_refresh.c	Thu Dec  3 15:33:25 2026
+--- dest/vi/vs_refresh.c	Thu Dec  3 16:52:33 2026
+***************
+*** 20,25 ****
+--- 20,26 ----
+  #include <stdio.h>
+  #include <stdlib.h>
+  #include <string.h>
++ #include <wchar.h>
+  
+  #include "../common/common.h"
+  #include "vi.h"
+***************
+*** 725,731 ****
+  		vs_modeline(sp);
+  
+  	if (LF_ISSET(UPDATE_CURSOR)) {
+! 		(void)gp->scr_move(sp, y, SCNO);
+  
+  		/*
+  		 * XXX
+--- 726,749 ----
+  		vs_modeline(sp);
+  
+  	if (LF_ISSET(UPDATE_CURSOR)) {
+! 
+! 		size_t cur_scno = SCNO;
+! 		CHAR_T *cp;
+! 		size_t clen;
+! 		size_t min_col = O_ISSET(sp, O_NUMBER) ? O_NUMBER_LENGTH : 0;
+! 
+! 		// if (!F_ISSET(sp, SC_TINPUT) && !O_ISSET(sp, O_LIST) &&
+! 		if (!O_ISSET(sp, O_LIST) &&
+! 		    db_get(sp, LNO, 0, &cp, &clen) == 0 && CNO < clen &&
+! 		    wcwidth(cp[CNO]) == 2 && cur_scno > min_col) {
+! 			if (!F_ISSET(sp, SC_TINPUT) ||
+! 			    (CNO >= OCNO && CNO > 0 && cp[CNO] != ' '))
+! 			        cur_scno -= 1;
+!                     }
+! 
+! 
+! 		// (void)gp->scr_move(sp, y, SCNO);
+! 		(void)gp->scr_move(sp, y, cur_scno);
+  
+  		/*
+  		 * XXX
