@@ -5,6 +5,12 @@ class Nvi2 < Formula
   sha256 "a1ad5d7c880913992a116cba56e28ee8e7d1f59a7f10e5a9b2ce6d105decb59c"
   license "BSD-3-Clause"
 
+  bottle do
+    root_url "https://ghcr.io/v2/shiro-t/tap"
+    manifest_sha256 "be1fd458a114fc3a8952b0cb80ab88478ec78567a2786258cab2f267bc84d5cf"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe: "b0e50cd5f51bbd899da3a261ed575fe444c6f6039b725b46abe9d71159a1fd34"
+  end
+
   depends_on "cmake" => :build
   depends_on :macos
 
