@@ -6,7 +6,7 @@
 | :---: | :--- |
 | jerm | Candy氏のシリアル通信プログラム。Homebrew 本家で配布されなくなったので |
 | qemu-img | qcow2 の操作だけを行いたいが qemu そのものは要らないため |
-| script | FreeBSD のスクリプト。-f オプションで SIGWINCH を伝達できます |
+| script | FreeBSD の script コマンド。-f オプションで SIGWINCH を伝達できます |
 | nvi2 | 日本語の文字の場合、カーソル位置が文字の後ろ側についていたのを修正するパッチを適用 |
 
 ## Install
