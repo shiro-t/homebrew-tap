@@ -8,8 +8,8 @@ class Nvi2 < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/shiro-t/tap"
-    manifest_sha256 "be1fd458a114fc3a8952b0cb80ab88478ec78567a2786258cab2f267bc84d5cf"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe: "b0e50cd5f51bbd899da3a261ed575fe444c6f6039b725b46abe9d71159a1fd34"
+    manifest_sha256 "8790510f7b9ad8794618a6c00be59f3bc5c094714aece738c87b57b52f0fbfcc"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe: "ef2f6feacc4174b4b1a150decb4d33daaeed21c9409c985b8a91c4101185ce71"
   end
 
   depends_on "cmake" => :build
